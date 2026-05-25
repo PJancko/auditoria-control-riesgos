@@ -1,0 +1,22 @@
+name: Auditoria de Seguridad de Imagenes
+
+on: [push] # Se activa cada vez que hacemos un 'git push'
+
+jobs:
+  escaneo-seguridad:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar codigo del repositorio
+        uses: actions/checkout@v4
+
+      - name: Construir la imagen Docker localmente
+        run: |
+          docker build -t mi-app-tasks:latest .
+
+      - name: Escanear la imagen con Trivy
+        uses: aquasecurity/trivy-action@master
+        with:
+          image-ref: 'mi-app-tasks:latest'
+          format: 'table'
+          exit-code: '1' # CRUCIAL: Detiene el pipeline (da error) si encuentra fallos graves
+          severity: 'CRITICAL,HIGH' # Solo nos alertará de riesgos Críticos o Altos
