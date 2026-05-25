@@ -1,5 +1,4 @@
-# Usamos una versión reciente y segura (Node 20 Alpine)
-FROM node:20-alpine
+FROM node:12.18.0-alpine
 
 WORKDIR /app
 
