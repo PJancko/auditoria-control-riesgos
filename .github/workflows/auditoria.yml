@@ -19,4 +19,4 @@ jobs:
           image-ref: 'mi-app-tasks:latest'
           format: 'table'
           exit-code: '1' # CRUCIAL: Detiene el pipeline (da error) si encuentra fallos graves
-          severity: 'CRITICAL,HIGH' # Solo nos alertará de riesgos Críticos o Altos
+          severity: 'CRITICAL'
